@@ -25,13 +25,19 @@ export default function Activities() {
       isEmpty={activities.length === 0}
       emptyText="No activities found."
     >
-      <ul className="list-group">
+      <div className="d-grid gap-3">
         {activities.map((activity, index) => (
-          <li className="list-group-item" key={`${activity.type}-${index}`}>
-            {activity.type}: {activity.minutes} minutes, {activity.points} points
-          </li>
+          <article className="card" key={`${activity.type}-${index}`}>
+            <div className="card-body d-flex justify-content-between align-items-center gap-3">
+              <div>
+                <span className="badge text-bg-primary text-capitalize">{activity.type}</span>
+                <p className="mb-0 mt-2">{activity.minutes} minutes</p>
+              </div>
+              <span className="badge text-bg-success fs-6">{activity.points} points</span>
+            </div>
+          </article>
         ))}
-      </ul>
+      </div>
     </CapabilityCard>
   );
 }
