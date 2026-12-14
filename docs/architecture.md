@@ -57,3 +57,29 @@ Record the commands you run and what each failure means.
 - Frontend build command: `npm run build --prefix octofit-tracker/frontend`
   - Result: Not run in this test pass.
   - Failure meaning: Frontend TypeScript or Vite production compilation is broken. Inspect component/API types and Vite build errors before running behavioral tests again.
+
+## Test history
+
+- **Data-tier contract** — `npm run test:data --prefix octofit-tracker/backend`
+  - Result: Passed with 5 tests before the email validation change, then passed with 6 tests after adding the focused malformed-email test.
+  - The temporary malformed-email test was removed because the GitHub Actions `contract-data` grader protects the contract test file.
+- **GitHub Actions data grader** — `node .github/scripts/grade-step.mjs contract-data`
+  - Result: Passed with 5 tests after restoring the protected contract test.
+  - Failure meaning: The protected `octofit-tracker/backend/tests/data.contract.test.ts` file had been modified.
+- **GitHub Actions static validation** — `node .github/scripts/grade-step.mjs step2-data`
+  - Result: Passed.
+- **Backend build** — `npm run build --prefix octofit-tracker/backend`
+  - Result: Passed.
+- **Activity API contract** — `npm run test:api --prefix octofit-tracker/backend -- --testNamePattern "creates and lists valid activities"`
+  - Result: Passed.
+  - Verified existing `userId`/`teamId` fixtures, deliberate 4xx responses, activity creation, points, date, and listing.
+- **Team API contract** — `npm run test:api --prefix octofit-tracker/backend -- --testNamePattern "creates teams"`
+  - Result: Passed.
+- **Leaderboard API contract** — `npm run test:api --prefix octofit-tracker/backend -- --testNamePattern "orders leaderboard"`
+  - Result: Passed.
+- **Workout suggestion API contract** — `npm run test:api --prefix octofit-tracker/backend -- --testNamePattern "suggests workouts"`
+  - Result: Passed.
+- **Complete API contract** — `npm run test:api --prefix octofit-tracker/backend`
+  - Result: Passed with 4 tests.
+- **Security change** — Added Mongoose email-format validation to `User.email`.
+  - Result: The focused malformed-email test passed locally, and the protected GitHub Actions contract was restored afterward.
